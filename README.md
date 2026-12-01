@@ -8,6 +8,8 @@ JavaScript utilities for a WeChat Mini Game Canvas 2D host and embedded Lua scri
 - `lib/fengari-runtime.js` bundles selected Fengari 0.1.5 APIs for a JavaScript host. Its entry point is `src/fengari-runtime.js`. The bundle exposes the Lua API, auxiliary API, and portable standard libraries.
 - `lib/sprintf.js` is the upstream 1.1.3 JavaScript source that Fengari uses for Lua string formatting.
 
+The Fengari build routes the string and table libraries' `./lualib.js` imports to `src/fengari-assert.js`. That shim preserves the upstream release assertion helper while keeping the host-specific JS loader out of the embedded build.
+
 Use CommonJS to import the two entry points from the same `lib` directory.
 
 ```js
